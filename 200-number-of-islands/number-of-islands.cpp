@@ -1,37 +1,28 @@
 class Solution {
 public:
-    void dfs(int i, int j, vector<vector<char>>& grid){
-        int row = grid.size();
-        int col = grid[0].size();
-        if(i <0 || j <0 || i>=row || j>= col){
-            return;
-        }
-        if(grid[i][j] == '0'){
-            return;
-        }
-
-        grid[i][j] = '0';
-        dfs(i+1, j, grid);
-        dfs(i-1, j, grid);
-        dfs(i, j+1, grid);
-        dfs(i, j-1, grid);
-    }
-
     int numIslands(vector<vector<char>>& grid) {
-        if (grid.empty()){
-            return 0;
-        }
-        int row = grid.size();
-        int col = grid[0].size();
-        int islands = 0;
-        for(int i = 0; i< row; i++){
-            for(int j = 0; j<col; j++){
+        int m = grid.size();
+        int n = grid[0].size();
+        int count = 0;
+        for(int i = 0; i < m; i++){
+            for(int j = 0; j< n; j++){
                 if(grid[i][j] == '1'){
-                 islands++;
-                 dfs(i, j, grid);
+                    count++;
+                    dfs(grid, i, j);
                 }
             }
         }
-        return islands;
+        return count;
+    }
+
+    void dfs(vector<vector<char>> &grid, int row, int col){
+        if(row < 0 || row >= grid.size() || col < 0 || col >= grid[0].size() || grid[row][col] == '0'){
+            return;
+        }
+        grid[row][col] = '0';
+        dfs(grid, row + 1, col);
+        dfs(grid, row - 1, col);
+        dfs(grid, row, col+1);
+        dfs(grid, row, col-1);
     }
 };
